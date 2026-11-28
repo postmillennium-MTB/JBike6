@@ -1,6 +1,7 @@
 (function (root, factory) {
   const api = factory();
   if (root) root.JBike6DesignOptimization = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -276,9 +277,9 @@
       const validStart=response.starting.filter(point=>Number.isFinite(point.value)).length;
       const validSelected=response.selected.filter(point=>Number.isFinite(point.value)).length;
       ui.summary.innerHTML=
-        '<div class="opt-response-metric"><span>STARTING BICYCLE · WORST</span>'+start+'</div>'+
-        '<div class="opt-response-metric"><span>SELECTED CANDIDATE · WORST</span>'+selected+'</div>'+
-        '<div class="opt-response-metric '+deltaClass+'"><span>CHANGE IN WORST-CASE RATE</span><strong>'+deltaLabel+'</strong><small>Candidate minus starting bicycle</small></div>'+
+        '<div class="opt-response-metric"><span>Starting bicycle, worst point</span>'+start+'</div>'+
+        '<div class="opt-response-metric"><span>Selected candidate, worst point</span>'+selected+'</div>'+
+        '<div class="opt-response-metric '+deltaClass+'"><span>Change in worst-case rate</span><strong>'+deltaLabel+'</strong><small>Candidate minus starting bicycle</small></div>'+
         '<div class="opt-response-sample-note">'+validStart+'/'+response.speedSamples+' starting samples · '+validSelected+'/'+response.speedSamples+' candidate samples evaluated</div>';
     }
     function renderRanking(candidates){
@@ -307,6 +308,11 @@
       }
       if(best){model.selected=best;renderSelection();draw();}
     }
+    function describe(response){
+      const el=document.getElementById('optimizationResponseDesc');
+      const api=typeof window!=='undefined'&&window.JBike6CanvasDescriptions;
+      if(el&&api&&api.describeOptimizationResponse)el.textContent=api.describeOptimizationResponse(response);
+    }
     function draw(){
       const canvas=ui.canvas,rect=canvas.getBoundingClientRect();
       const width=Math.max(320,rect.width||320),height=Math.max(300,rect.height||340),dpr=window.devicePixelRatio||1;
@@ -315,36 +321,37 @@
       }
       const ctx=canvas.getContext('2d');if(!ctx)return;
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
-      ctx.fillStyle='#f2f0e8';ctx.fillRect(0,0,width,height);
+      ctx.fillStyle='#f4f5f7';ctx.fillRect(0,0,width,height);
       const response=model.response;
       if(!response){
-        ctx.fillStyle='#68716c';ctx.font='13px "IBM Plex Sans", sans-serif';ctx.textAlign='center';
+        describe(null);
+        ctx.fillStyle='#586079';ctx.font='13px "IBM Plex Sans", sans-serif';ctx.textAlign='center';
         ctx.fillText('Run the optimization to compare stability across speed.',width/2,height/2);
         return;
       }
       const allValues=[...response.starting,...response.selected]
         .map(point=>point.value).filter(Number.isFinite);
       if(!allValues.length){
-        ctx.fillStyle='#bd5736';ctx.font='13px "IBM Plex Sans", sans-serif';ctx.textAlign='center';
+        ctx.fillStyle='#b82416';ctx.font='13px "IBM Plex Sans", sans-serif';ctx.textAlign='center';
         ctx.fillText('No valid eigenvalue samples are available for this comparison.',width/2,height/2);
         return;
       }
       const domain=responseDomain([response.starting,response.selected]);
-      const pad={left:76,right:22,top:34,bottom:54};
+      const pad={left:80,right:22,top:30,bottom:58};
       const plotW=Math.max(1,width-pad.left-pad.right),plotH=Math.max(1,height-pad.top-pad.bottom);
       const speedMin=response.speeds[0],speedMax=response.speeds[response.speeds.length-1];
       const toX=speed=>pad.left+(speed-speedMin)/(speedMax-speedMin)*plotW;
       const toY=value=>pad.top+(domain.max-value)/(domain.max-domain.min)*plotH;
-      ctx.font='10px "IBM Plex Mono", monospace';
+      ctx.font='12px "IBM Plex Mono", monospace';
       ctx.textAlign='right';ctx.textBaseline='middle';
       domain.ticks.forEach(tick=>{
         const y=toY(tick);
         ctx.beginPath();
-        ctx.strokeStyle=Math.abs(tick)<1e-12?'#747a72':'#dedcd2';
+        ctx.strokeStyle=Math.abs(tick)<1e-12?'#586079':'#dadde3';
         ctx.lineWidth=Math.abs(tick)<1e-12?1.7:1;
         ctx.setLineDash(Math.abs(tick)<1e-12?[]:[2,4]);
         ctx.moveTo(pad.left,y);ctx.lineTo(pad.left+plotW,y);ctx.stroke();
-        ctx.fillStyle='#68716c';
+        ctx.fillStyle='#586079';
         ctx.fillText(format(tick,precisionForStep(domain.step)),pad.left-9,y);
       });
       ctx.setLineDash([]);
@@ -353,11 +360,11 @@
       for(let i=0;i<xTicks;i++){
         const speed=speedMin+(speedMax-speedMin)*i/(xTicks-1);
         const x=toX(speed);
-        ctx.beginPath();ctx.strokeStyle='#e3e0d6';ctx.lineWidth=1;
+        ctx.beginPath();ctx.strokeStyle='#dadde3';ctx.lineWidth=1;
         ctx.moveTo(x,pad.top);ctx.lineTo(x,pad.top+plotH);ctx.stroke();
-        ctx.fillStyle='#68716c';ctx.fillText(format(speed,2),x,pad.top+plotH+9);
+        ctx.fillStyle='#586079';ctx.fillText(format(speed,2),x,pad.top+plotH+10);
       }
-      ctx.strokeStyle='#747a72';ctx.lineWidth=1;ctx.strokeRect(pad.left,pad.top,plotW,plotH);
+      ctx.strokeStyle='#586079';ctx.lineWidth=1;ctx.strokeRect(pad.left,pad.top,plotW,plotH);
       const drawSeries=(series,color,dash,lineWidth)=>{
         ctx.save();ctx.beginPath();ctx.rect(pad.left,pad.top,plotW,plotH);ctx.clip();
         ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(dash);
@@ -370,28 +377,25 @@
         });
         ctx.stroke();ctx.restore();
       };
-      drawSeries(response.starting,'#202a2e',[],2.6);
-      drawSeries(response.selected,'#34736c',[7,4],2.6);
+      drawSeries(response.starting,'#0d1226',[],2.6);
+      drawSeries(response.selected,'#1747e6',[7,4],2.6);
       const drawWorst=(point,color,filled)=>{
         if(!point)return;
         const x=toX(point.speed),y=toY(point.value);
         ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);
-        ctx.fillStyle=filled?color:'#f2f0e8';ctx.fill();
+        ctx.fillStyle=filled?color:'#f4f5f7';ctx.fill();
         ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
       };
-      drawWorst(response.startingWorst,'#202a2e',true);
-      drawWorst(response.selectedWorst,'#34736c',false);
-      ctx.fillStyle='#46514f';ctx.font='600 10px "IBM Plex Sans", sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
-      ctx.fillText('FORWARD SPEED (m/s)',pad.left+plotW/2,height-12);
+      drawWorst(response.startingWorst,'#0d1226',true);
+      drawWorst(response.selectedWorst,'#1747e6',false);
+      ctx.fillStyle='#2f3550';ctx.font='12px "IBM Plex Sans", sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      ctx.fillText('Forward speed (m/s)',pad.left+plotW/2,height-10);
       ctx.save();ctx.translate(15,pad.top+plotH/2);ctx.rotate(-Math.PI/2);
-      ctx.fillText('MAXIMUM EIGENVALUE GROWTH RATE (s⁻¹)',0,0);ctx.restore();
+      ctx.fillText('Largest real part of the eigenvalues (s⁻¹)',0,0);ctx.restore();
       const zeroY=toY(0);
-      ctx.fillStyle='#46514f';ctx.font='500 9px "IBM Plex Mono", monospace';ctx.textAlign='left';
-      ctx.fillText('Re(λ) = 0 · NEUTRAL BOUNDARY',pad.left+6,Math.max(pad.top+10,zeroY-6));
-      canvas.setAttribute('aria-label',
-        'Line chart of maximum real eigenvalue versus forward speed. Solid graphite line is the starting bicycle; dashed teal line is the selected candidate. The horizontal zero line is the neutral stability boundary. Starting worst rate: '+
-        (response.startingWorst?format(response.startingWorst.value,5)+' per second at '+format(response.startingWorst.speed,2)+' meters per second':'unavailable')+
-        '. Candidate worst rate: '+(response.selectedWorst?format(response.selectedWorst.value,5)+' per second at '+format(response.selectedWorst.speed,2)+' meters per second':'unavailable')+'.');
+      ctx.fillStyle='#2f3550';ctx.font='12px "IBM Plex Mono", monospace';ctx.textAlign='left';
+      if(width>=520)ctx.fillText('Re(λ) = 0, neutral boundary',pad.left+6,Math.max(pad.top+14,zeroY-6));
+      describe(response);
     }
     function applySelected(){
       const candidate=selectedCandidate();if(!candidate||JSON.stringify(state.params)!==model.baseSignature)return;
