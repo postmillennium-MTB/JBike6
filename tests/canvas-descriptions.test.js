@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { describeGeometry, describeRearView, describeTimeSeries, describeControlResponse } = require('../canvas-descriptions.js');
+const { describeGeometry, describeRearView, describeTimeSeries, describeControlResponse, describeOptimizationResponse } = require('../canvas-descriptions.js');
 const DEG = Math.PI / 180;
 
 test('geometry description states the numbers shown on the drawing', () => {
@@ -40,12 +40,12 @@ test('an empty trajectory does not throw', () => {
 
 test('every canvas that carries data has a role and a text alternative in the page', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  for (const id of ['geomCanvas', 'rearViewCanvas', 'timeSeriesCanvas', 'controlResponseCanvas', 'rootCanvas', 'reactionCanvas']) {
+  for (const id of ['geomCanvas', 'rearViewCanvas', 'timeSeriesCanvas', 'controlResponseCanvas', 'optimizationCanvas', 'rootCanvas', 'reactionCanvas']) {
     const tag = html.match(new RegExp('<canvas id="' + id + '"[^>]*>'));
     assert.ok(tag, id + ' not found');
     assert.ok(/aria-label=|aria-describedby=/.test(tag[0]), id + ' has no text alternative');
   }
-  for (const id of ['geomDesc', 'rearViewDesc', 'timeSeriesDesc', 'controlResponseDesc']) assert.ok(html.includes('id="' + id + '"'), id + ' missing');
+  for (const id of ['geomDesc', 'rearViewDesc', 'timeSeriesDesc', 'controlResponseDesc', 'optimizationResponseDesc']) assert.ok(html.includes('id="' + id + '"'), id + ' missing');
 });
 
 test('control response description compares lean without and with feedback', () => {
@@ -56,4 +56,13 @@ test('control response description compares lean without and with feedback', () 
   const small = describeControlResponse({ openTraj: [{ t: 0, phi: 0.1 }, { t: 6, phi: 0.3 }], ctrlTraj: ctrl, duration: 6, feedbackEnabled: true });
   assert.match(small, /Without control the lean peaks at 17\.2 degrees/);
   assert.match(describeControlResponse({ openTraj: open, ctrlTraj: ctrl, duration: 6, feedbackEnabled: false }), /Feedback is off/);
+});
+
+test('optimization response description names both worst points and which is better', () => {
+  const r = { speeds: [2, 8], startingWorst: { speed: 2, value: 3.2 }, selectedWorst: { speed: 2, value: 1.1 } };
+  const t = describeOptimizationResponse(r);
+  assert.match(t, /from 2\.0 to 8\.0 meters per second/);
+  assert.match(t, /Starting bicycle worst point: 3\.20000 per second at 2\.00/);
+  assert.match(t, /2\.10000 per second lower, which is better/);
+  assert.match(describeOptimizationResponse(null), /No comparison yet/);
 });
