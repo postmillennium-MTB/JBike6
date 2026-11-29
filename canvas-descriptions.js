@@ -66,7 +66,18 @@
     return s;
   }
 
-  const api = { describeGeometry, describeRearView, describeTimeSeries, describeControlResponse };
+  function describeOptimizationResponse(r) {
+    if (!r) return 'No comparison yet. Run the search and select a candidate to see how the largest real part of the eigenvalues changes with speed.';
+    const worst = w => (w ? f(w.value, 5) + ' per second at ' + f(w.speed, 2) + ' meters per second' : 'unavailable');
+    let s = 'Line chart of the largest real part of the eigenvalues against forward speed, from ' + f(r.speeds[0], 1) + ' to ' + f(r.speeds[r.speeds.length - 1], 1) + ' meters per second. The solid line is the starting bicycle and the dashed line is the selected candidate. Above zero a mode grows, so the bicycle is unstable. Starting bicycle worst point: ' + worst(r.startingWorst) + '. Selected candidate worst point: ' + worst(r.selectedWorst) + '.';
+    if (r.startingWorst && r.selectedWorst) {
+      const d = r.selectedWorst.value - r.startingWorst.value;
+      s += Math.abs(d) < 1e-8 ? ' The worst points are about the same.' : ' The candidate\'s worst point is ' + f(Math.abs(d), 5) + ' per second ' + (d < 0 ? 'lower, which is better.' : 'higher, which is worse.');
+    }
+    return s;
+  }
+
+  const api = { describeGeometry, describeRearView, describeTimeSeries, describeControlResponse, describeOptimizationResponse };
   if (root) root.JBike6CanvasDescriptions = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
