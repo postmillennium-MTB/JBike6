@@ -1056,3 +1056,8 @@ sub, sup { font-size: max(12px, .75em); line-height: 0; }
   .header-control-block { gap: 6px; }
   .header-control-label { line-height: 1.2; }
 }
+
+/* Speed ruler: regime bands, a ruler, and the test speed on one strip under the root-locus plot. */
+.speed-ruler { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.speed-ruler-hint { margin: 0 0 6px; color: var(--muted); font: 400 .8125rem var(--font-body); }
+.speed-ruler-canvas { display: block; width: 100%; height: 150px; cursor: ew-resize; touch-action: pan-y; }

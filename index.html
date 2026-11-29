@@ -2052,6 +2052,11 @@
             </div>
             <div id="root3dHint" class="camera-hint hidden">3D Complex Space (v, Re(&lambda;), Im(&lambda;)) &bull; Drag to rotate &bull; Scroll to zoom</div>
           </div>
+          <div class="speed-ruler" id="speedRuler">
+            <p class="speed-ruler-hint">Speed ruler: where this bike wobbles, balances itself and falls over. Click or tap it to try a speed; the Test speed slider does the same from the keyboard.</p>
+            <canvas id="speedRulerCanvas" class="speed-ruler-canvas" role="img" aria-label="Speed ruler showing the speeds where the bike wobbles, balances itself and falls over slowly, with your test speed marked" aria-describedby="speedRulerDesc"></canvas>
+            <div id="speedRulerDesc" class="sr-only"></div>
+          </div>
                   <details class="plain-reading" id="plainReadingPanel" open>
             <summary>What am I looking at?</summary>
             <div id="plainReading" aria-live="polite"></div>
@@ -2652,6 +2657,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
   <script src="instrument-controls.js"></script>
   <script src="plain-language.js"></script>
   <script src="canvas-descriptions.js"></script>
+  <script src="speed-ruler.js"></script>
   <script src="reaction-time.js"></script>
   <script src="crash-playback.js"></script>
   <script src="viz-workspace.js"></script>
@@ -5583,7 +5589,44 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           drawRootLocusCanvas2D(ctx, width, height);
         }
         updatePlainReading();
+        drawSpeedRuler();
         drawReactionBudget();
+      }
+
+      function speedRulerInput() {
+        const a = appState.analysis;
+        return { vw: a.vw, vc: a.vc, minSpeed: a.minVelPlot, maxSpeed: a.maxVelPlot, testSpeed: appState.sim.speedMs };
+      }
+
+      function drawSpeedRuler() {
+        const ruler = window.JBike6SpeedRuler;
+        const canvas = document.getElementById('speedRulerCanvas');
+        if (!ruler || !canvas || !appState.analysis || canvas.offsetParent === null) return;
+        const { ctx, width, height } = setupHiDPICanvas(canvas);
+        ctx.clearRect(0, 0, width, height);
+        const cfg = UNIT_CONFIG[appState.unit] || UNIT_CONFIG.ms;
+        const input = speedRulerInput();
+        ruler.draw(ctx, width, height, input, {
+          factor: cfg.factor, unitLabel: cfg.label, fmt: v => formatSpeed(v, appState.unit, cfg.decimals)
+        });
+        setCanvasDescription('speedRulerDesc', ruler.describe(input, v => formatSpeed(v, appState.unit)));
+      }
+
+      function initSpeedRuler() {
+        const canvas = document.getElementById('speedRulerCanvas');
+        if (!canvas || !window.JBike6SpeedRuler) return;
+        const pick = e => {
+          if (!appState.analysis) return;
+          const rect = canvas.getBoundingClientRect();
+          setTestSpeedAndRun(window.JBike6SpeedRuler.speedAt(e.clientX - rect.left, speedRulerInput(), rect.width));
+          drawRootLocusCanvas();
+        };
+        let dragging = false;
+        canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); pick(e); });
+        canvas.addEventListener('pointermove', e => { if (dragging) pick(e); });
+        const stop = () => { dragging = false; };
+        canvas.addEventListener('pointerup', stop);
+        canvas.addEventListener('pointercancel', stop);
       }
 
       function drawReactionBudget() {
@@ -6757,6 +6800,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         bindEvents();
         initGeometryCanvasInteractions();
         initRootLocusInteractions();
+        initSpeedRuler();
         recomputeAll(true);
         // Re-render when mobile browser chrome/orientation changes the canvas box.
         if ('ResizeObserver' in window) {

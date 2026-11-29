@@ -39,6 +39,9 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
 ## Reaction time
 - `reaction-time.js` turns the largest real eigenvalue into a doubling time (ln 2 / Re λ) shown under the stability plot and in the inspector. It describes the bike with nobody steering. Do not present it as a rider model or add a pass/fail threshold without a source.
 
+## Speed ruler
+- `speed-ruler.js` draws the strip under the root-locus plot: wobble, balancing and slow-fall bands, a ruler in the display unit, weave and capsize marks, and a blue pin at the test speed. The bands use the same rules as `plain-language.js`. Clicking or dragging it calls `setTestSpeedAndRun`; the Test speed slider stays the keyboard route. Every band is named in words, so color is not the only cue. It describes the bike with nobody steering. Tested in `tests/speed-ruler.test.js`.
+
 ## Ride test playback
 - `crash-playback.js` owns the crash behavior: a ride counts as crashed when lean passes 45° (the lean chart's limit). Playback slows from 20° lean, holds on the crash, rewinds to the start and stops there. The state machine is pure and tested. `animationLoop` in `index.html` only applies its result.
 - Anything that restarts the ride clock must call `resetCrashPlayback()`. Reduced-motion users skip the rewind animation.

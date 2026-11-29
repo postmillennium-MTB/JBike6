@@ -38,6 +38,7 @@ The model is the linearized Whipple–Carvallo bicycle: rigid bodies, knife-edge
 | `components.css` | Shared component rules (buttons, form controls, status text, panels, navigation), loaded last |
 | `viz-workspace.js`, `instrument-controls.js`, `engineering-inspector.js` | Navigation, parameter inputs, linked inspector |
 | `eigenmode-lab.js`, `pole-zero-lab.js`, `stability-landscape.js`, `design-optimization.js` | Feature modules |
+| `speed-ruler.js` | Speed ruler strip under the root-locus plot: where the bike wobbles, balances itself and falls over |
 | `plain-language.js`, `reaction-time.js`, `crash-playback.js`, `canvas-descriptions.js` | Plain-English reading, doubling-time math, crash playback and chart descriptions, unit tested in Node |
 | `control-theory.js`, `app-regressions.js` | Math helpers that are unit tested in Node |
 | `tests/` | Node tests |

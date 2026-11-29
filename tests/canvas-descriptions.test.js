@@ -40,12 +40,12 @@ test('an empty trajectory does not throw', () => {
 
 test('every canvas that carries data has a role and a text alternative in the page', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  for (const id of ['geomCanvas', 'rearViewCanvas', 'timeSeriesCanvas', 'controlResponseCanvas', 'rootCanvas', 'reactionCanvas']) {
+  for (const id of ['geomCanvas', 'rearViewCanvas', 'timeSeriesCanvas', 'controlResponseCanvas', 'speedRulerCanvas', 'rootCanvas', 'reactionCanvas']) {
     const tag = html.match(new RegExp('<canvas id="' + id + '"[^>]*>'));
     assert.ok(tag, id + ' not found');
     assert.ok(/aria-label=|aria-describedby=/.test(tag[0]), id + ' has no text alternative');
   }
-  for (const id of ['geomDesc', 'rearViewDesc', 'timeSeriesDesc', 'controlResponseDesc']) assert.ok(html.includes('id="' + id + '"'), id + ' missing');
+  for (const id of ['geomDesc', 'rearViewDesc', 'timeSeriesDesc', 'controlResponseDesc', 'speedRulerDesc']) assert.ok(html.includes('id="' + id + '"'), id + ' missing');
 });
 
 test('control response description compares lean without and with feedback', () => {
