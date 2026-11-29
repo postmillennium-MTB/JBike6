@@ -12,6 +12,7 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
 ## Architecture
 - `index.html` holds the markup, an inline `<style>` block, the model assembly and all main canvas drawing. Feature modules in the repo root are plain scripts that attach `window.JBike6*` and also export through `module.exports` for the Node tests.
 - `instrument-ui.css` loads after the inline styles and overrides them, often with `!important`. Put new visual rules at the end of it.
+- `components.css` loads last and holds shared component rules (buttons, form controls, status text, panels, navigation) grouped by component. Only rules that could be moved without changing which rule wins a tie were moved; the rest stay in the two older files. Before and after any CSS move or edit that should not change the look, run `node tests/browser/style-snapshot.js capture before.json` (serve the repo over http first, set `SNAPSHOT_PAGE`), then again after, then `compare before.json after.json`. It must print IDENTICAL.
 - `.lab-tab-btn` buttons are hidden routing state. The visible navigation is built by `viz-workspace.js`, and its order is asserted in `tests/viz-workspace.test.js`.
 - `.workspace-grid` is hidden on the Control, Landscape and Optimization tabs, so anything meant to show on every tab lives outside it.
 
@@ -37,6 +38,9 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
 
 ## Reaction time
 - `reaction-time.js` turns the largest real eigenvalue into a doubling time (ln 2 / Re λ) shown under the stability plot and in the inspector. It describes the bike with nobody steering. Do not present it as a rider model or add a pass/fail threshold without a source.
+
+## Speed ruler
+- `speed-ruler.js` draws the strip under the root-locus plot: wobble, balancing and slow-fall bands, a ruler in the display unit, weave and capsize marks, and a blue pin at the test speed. The bands use the same rules as `plain-language.js`. Clicking or dragging it calls `setTestSpeedAndRun`; the Test speed slider stays the keyboard route. Every band is named in words, so color is not the only cue. It describes the bike with nobody steering. Tested in `tests/speed-ruler.test.js`.
 
 ## Ride test playback
 - `crash-playback.js` owns the crash behavior: a ride counts as crashed when lean passes 45° (the lean chart's limit). Playback slows from 20° lean, holds on the crash, rewinds to the start and stops there. The state machine is pure and tested. `animationLoop` in `index.html` only applies its result.
