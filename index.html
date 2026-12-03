@@ -1619,6 +1619,10 @@
   <!-- ===================================================================== -->
   <!-- TOP HEADER BAR                                                        -->
   <!-- ===================================================================== -->
+  <!-- Way back to the main site. target="_top": this page is iframed on the PMR site and in Pinkbike articles, and without it the site would load inside the embed. -->
+  <nav class="pmr-strip" aria-label="Post Millennium Renaissance">
+    <a class="pmr-link" href="https://www.postmillenniumrenaissance.com/" target="_top">&larr; Post Millennium Renaissance</a>
+  </nav>
   <header class="app-header">
     <div class="header-inner">
       <div class="title-block" role="group" aria-label="Instrument title block">
@@ -1628,7 +1632,7 @@
         </div>
         <div class="tb-cell">
           <span class="tb-label">Model</span>
-          <span class="tb-value" id="tbModelName">Modern Enduro Mullet</span>
+          <span class="tb-value" id="tbModelName">Modern Trail MTB</span>
         </div>
         <div class="tb-cell">
           <span class="tb-label">Formulation</span>
@@ -1649,8 +1653,8 @@
         <div class="header-control-block header-profile-block">
           <label class="header-control-label" for="presetSelect">Model profile</label>
           <select id="presetSelect" class="preset-select" aria-label="Bicycle model profile">
-            <option value="mtb29">Modern Trail MTB — Full 29" (29 / 29)</option>
-            <option value="mulletMX" selected>Modern Enduro Mullet — MX (29 F / 27.5 R)</option>
+            <option value="mtb29" selected>Modern Trail MTB — Full 29" (29 / 29)</option>
+            <option value="mulletMX">Modern Enduro Mullet — MX (29 F / 27.5 R)</option>
             <option value="mtb275">Modern Enduro — Full 27.5" (27.5 / 27.5)</option>
             <option value="schwinn">JBike6 Schwinn Crown (Original Default)</option>
             <option value="benchmark">Meijaard Benchmark Paper Bike</option>
@@ -2009,66 +2013,6 @@
       <!-- ================================================================= -->
       <div class="viz-col">
 
-        <!-- VIZ 2: EIGENVALUE ROOT-LOCUS PLOT (2D CLASSIC & 3D COMPLEX SPACE) -->
-        <section class="panel-card stability-hero">
-          <div class="viz-header">
-            <div>
-              <h2 class="viz-title" id="rootVizTitle">Eigenvalue Root-Locus Stability Plot (&lambda; vs. Forward Speed)</h2>
-              <p class="viz-sub" id="rootVizSub">Hover to inspect complex modes &bull; Click any speed on the chart to test perturbation response</p>
-            </div>
-            <div class="viz-toolbar">
-              <button type="button" id="btnPinBaseline" class="btn-action indigo">
-                <span id="pinBtnLabel">Pin Baseline</span>
-              </button>
-              <button type="button" id="btnClearBaseline" class="btn-action hidden">Clear Pin</button>
-              <span id="legendPinnedItem" class="root-pinned-status hidden">PINNED · <strong id="legendPinnedName">Baseline</strong></span>
-              <button type="button" id="btnResetRootCam" class="btn-action hidden">Reset 3D View</button><div class="viz-camera-presets root-camera-presets" role="group" aria-label="Root locus camera presets" style="display:none"><button type="button" data-root-camera="front" class="btn-action">Front</button><button type="button" data-root-camera="side" class="btn-action">Side</button><button type="button" data-root-camera="top" class="btn-action">Top</button></div>
-              <div class="seg-group light" role="group" aria-label="Root Locus View Mode">
-                <button type="button" id="btnRootMode2D" class="seg-btn active">2D Classic Plot</button>
-                <button type="button" id="btnRootMode3D" class="seg-btn">3D Complex Space</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="rootPlotDescription" class="sr-only">
-            Root-locus plot. Green points represent imaginary eigenvalue components and oscillation frequency.
-            Red points represent real eigenvalue components and growth or decay. The shaded interval is
-            self-stable where the maximum real eigenvalue is negative. Vertical markers identify weave,
-            capsize, and the currently selected operating speed. Double-root markers are highlighted in red.
-          </div>
-
-          <div class="canvas-stage root-h">
-            <canvas id="rootCanvas" aria-describedby="rootPlotDescription"></canvas>
-            <div id="rootHoverCard" class="hover-card hidden">
-              <div class="hover-card-head">
-                <span id="hoverSpeedLabel" style="color:#34d399;">v = 0.00 m/s</span>
-                <span id="hoverStatusBadge" class="pill-badge pill-emerald">Self-Stable</span>
-              </div>
-              <div id="hoverModesList" class="tabular-nums" style="font-size:0.75rem;line-height:1.45;"></div>
-            </div>
-            <div id="root3dHint" class="camera-hint hidden">3D Complex Space (v, Re(&lambda;), Im(&lambda;)) &bull; Drag to rotate &bull; Scroll to zoom</div>
-          </div>
-          <div class="speed-ruler" id="speedRuler">
-            <p class="speed-ruler-hint">Speed ruler: where this bike wobbles, balances itself and falls over. Click or tap it to try a speed; the Test speed slider does the same from the keyboard.</p>
-            <canvas id="speedRulerCanvas" class="speed-ruler-canvas" role="img" aria-label="Speed ruler showing the speeds where the bike wobbles, balances itself and falls over slowly, with your test speed marked" aria-describedby="speedRulerDesc"></canvas>
-            <div id="speedRulerDesc" class="sr-only"></div>
-          </div>
-                  <details class="plain-reading" id="plainReadingPanel" open>
-            <summary>What am I looking at?</summary>
-            <div id="plainReading" aria-live="polite"></div>
-            <div class="reaction" id="reactionBudget">
-              <div class="reaction-head">
-                <span class="reaction-value" id="reactionValue">—</span>
-                <span class="reaction-label">time to react at the test speed</span>
-              </div>
-              <p id="reactionText"></p>
-              <canvas id="reactionCanvas" class="reaction-canvas" role="img" aria-label="Time for a small lean to double, by forward speed. Gaps mark speeds where the bike steadies itself."></canvas>
-              <p class="reaction-note">The lower the line, the faster the bike falls. Gaps are speeds where the bike steadies itself. This describes the bike with nobody steering, not a rider.</p>
-            </div>
-            <ul class="plain-guide" id="plainGuide"></ul>
-          </details>
-        </section>
-
         <!-- VIZ 1: BICYCLE GEOMETRY & 3D INTERACTIVE PERSPECTIVE VIEW -->
         <section class="panel-card">
           <div class="viz-header">
@@ -2181,6 +2125,66 @@
               <div id="timeSeriesDesc" class="sr-only"></div>
             </div>
           </div>
+        </section>
+
+        <!-- VIZ 2: EIGENVALUE ROOT-LOCUS PLOT (2D CLASSIC & 3D COMPLEX SPACE) -->
+        <section class="panel-card stability-hero">
+          <div class="viz-header">
+            <div>
+              <h2 class="viz-title" id="rootVizTitle">Eigenvalue Root-Locus Stability Plot (&lambda; vs. Forward Speed)</h2>
+              <p class="viz-sub" id="rootVizSub">Hover to inspect complex modes &bull; Click any speed on the chart to test perturbation response</p>
+            </div>
+            <div class="viz-toolbar">
+              <button type="button" id="btnPinBaseline" class="btn-action indigo">
+                <span id="pinBtnLabel">Pin Baseline</span>
+              </button>
+              <button type="button" id="btnClearBaseline" class="btn-action hidden">Clear Pin</button>
+              <span id="legendPinnedItem" class="root-pinned-status hidden">PINNED · <strong id="legendPinnedName">Baseline</strong></span>
+              <button type="button" id="btnResetRootCam" class="btn-action hidden">Reset 3D View</button><div class="viz-camera-presets root-camera-presets" role="group" aria-label="Root locus camera presets" style="display:none"><button type="button" data-root-camera="front" class="btn-action">Front</button><button type="button" data-root-camera="side" class="btn-action">Side</button><button type="button" data-root-camera="top" class="btn-action">Top</button></div>
+              <div class="seg-group light" role="group" aria-label="Root Locus View Mode">
+                <button type="button" id="btnRootMode2D" class="seg-btn active">2D Classic Plot</button>
+                <button type="button" id="btnRootMode3D" class="seg-btn">3D Complex Space</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rootPlotDescription" class="sr-only">
+            Root-locus plot. Green points represent imaginary eigenvalue components and oscillation frequency.
+            Red points represent real eigenvalue components and growth or decay. The shaded interval is
+            self-stable where the maximum real eigenvalue is negative. Vertical markers identify weave,
+            capsize, and the currently selected operating speed. Double-root markers are highlighted in red.
+          </div>
+
+          <div class="canvas-stage root-h">
+            <canvas id="rootCanvas" aria-describedby="rootPlotDescription"></canvas>
+            <div id="rootHoverCard" class="hover-card hidden">
+              <div class="hover-card-head">
+                <span id="hoverSpeedLabel" style="color:#34d399;">v = 0.00 m/s</span>
+                <span id="hoverStatusBadge" class="pill-badge pill-emerald">Self-Stable</span>
+              </div>
+              <div id="hoverModesList" class="tabular-nums" style="font-size:0.75rem;line-height:1.45;"></div>
+            </div>
+            <div id="root3dHint" class="camera-hint hidden">3D Complex Space (v, Re(&lambda;), Im(&lambda;)) &bull; Drag to rotate &bull; Scroll to zoom</div>
+          </div>
+          <div class="speed-ruler" id="speedRuler">
+            <p class="speed-ruler-hint">Speed ruler: where this bike wobbles, balances itself and falls over. Click or tap it to try a speed; the Test speed slider does the same from the keyboard.</p>
+            <canvas id="speedRulerCanvas" class="speed-ruler-canvas" role="img" aria-label="Speed ruler showing the speeds where the bike wobbles, balances itself and falls over slowly, with your test speed marked" aria-describedby="speedRulerDesc"></canvas>
+            <div id="speedRulerDesc" class="sr-only"></div>
+          </div>
+                  <details class="plain-reading" id="plainReadingPanel" open>
+            <summary>What am I looking at?</summary>
+            <div id="plainReading" aria-live="polite"></div>
+            <div class="reaction" id="reactionBudget">
+              <div class="reaction-head">
+                <span class="reaction-value" id="reactionValue">—</span>
+                <span class="reaction-label">time to react at the test speed</span>
+              </div>
+              <p id="reactionText"></p>
+              <canvas id="reactionCanvas" class="reaction-canvas" role="img" aria-label="Time for a small lean to double, by forward speed. Gaps mark speeds where the bike steadies itself."></canvas>
+              <p class="reaction-note">The lower the line, the faster the bike falls. Gaps are speeds where the bike steadies itself. This describes the bike with nobody steering, not a rider.</p>
+            </div>
+            <ul class="plain-guide" id="plainGuide"></ul>
+          </details>
         </section>
 
       </div>
@@ -3005,10 +3009,12 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
       // ===================================================================
       // 3. GLOBAL APPLICATION STATE
       // ===================================================================
+      // The profile the page opens on (a PRESETS key). The <option selected> and the header's first text in the markup must match it.
+      const DEFAULT_PRESET_KEY = 'mtb29';
       const appState = {
         unit: 'mph',
-        presetKey: 'mulletMX',
-        params: JSON.parse(JSON.stringify(PRESETS.mulletMX)),
+        presetKey: DEFAULT_PRESET_KEY,
+        params: JSON.parse(JSON.stringify(PRESETS[DEFAULT_PRESET_KEY])),
         activeTab: 'overview',
         riderStance: 'seated',
         showDumbbells: true,
@@ -4248,6 +4254,33 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         if (window.JBike6InstrumentControls) {
           window.JBike6InstrumentControls.syncParameterEntries();
         }
+        syncModelModifiedLabel();
+      }
+
+      // True when any parameter differs from the loaded profile's own value (numbers compared to 1e-6, nested objects key by key).
+      // Used only to label the header; nothing about the model changes.
+      const MODIFIED_TOLERANCE = 1e-6;
+      function paramsDiffer(a, b) {
+        if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) > MODIFIED_TOLERANCE;
+        if (a && b && typeof a === 'object' && typeof b === 'object') {
+          return [...new Set([...Object.keys(a), ...Object.keys(b)])].some(k => paramsDiffer(a[k], b[k]));
+        }
+        return a !== b;
+      }
+      // The "Model" cell and the profile select name the loaded profile. Once anything has been changed from it (a wheel size button, a slider)
+      // both say "(modified)", because the model on screen is no longer that profile. Picking a profile or pressing Reset model clears it.
+      function syncModelModifiedLabel() {
+        const sel = document.getElementById('presetSelect');
+        const out = document.getElementById('tbModelName');
+        const base = PRESETS[appState.presetKey];
+        if (!sel || !out || !base) return;
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt) return;
+        if (!opt.dataset.baseText) opt.dataset.baseText = opt.text;
+        const modified = paramsDiffer(appState.params, base);
+        opt.text = modified ? opt.dataset.baseText + ' \u00b7 modified' : opt.dataset.baseText;
+        const plain = opt.dataset.baseText.replace(/\s*\(.*$/, '').replace(/\s+[\u2014-]\s+.*$/, '');
+        out.textContent = modified ? plain + ' (modified)' : plain;
       }
 
       function updateKPIsAndInsight() {
@@ -6684,7 +6717,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
             if (typeof parsed.wheelbase !== 'number' || typeof parsed.headAngleDeg !== 'number') {
               throw new Error('Missing required wheelbase or headAngleDeg numeric fields.');
             }
-            appState.params = Object.assign({}, JSON.parse(JSON.stringify(PRESETS.mulletMX)), parsed);
+            appState.params = Object.assign({}, JSON.parse(JSON.stringify(PRESETS[DEFAULT_PRESET_KEY])), parsed);
             window.JBike6AppRegressions.normalizeWheelPitchReference(appState.params, parsed);
             recomputeAll(true);
             jsonStatusMsg.style.color = TEXT_SAFE['#168a4a'];
@@ -6810,6 +6843,11 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         initRootLocusInteractions();
         initSpeedRuler();
         recomputeAll(true);
+        // The Geometry card opens in its 3D view. Clicking the real button runs the same path a visitor's click does (labels, camera
+        // controls, ride simulation), which setGeometryViewMode() needs the model computed first to do.
+        document.getElementById('btnGeomMode3D').click();
+        // Likewise the root-locus plot opens in its 3D complex-space view.
+        document.getElementById('btnRootMode3D').click();
         // Re-render when mobile browser chrome/orientation changes the canvas box.
         if ('ResizeObserver' in window) {
           const geometryStage = document.querySelector('.canvas-stage.geom-h');

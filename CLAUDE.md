@@ -28,7 +28,7 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
   - On phones and touch screens every control is at least 44 x 44px (the block at the end of `instrument-ui.css`; checkboxes count through their 44px label row). The phone header grid rows are `auto`, so tall controls cannot overlap.
   - After any visual change run `node tests/browser/ux-scan.js` (needs Playwright). It measures the rendered page on every tab at phone and desktop width.
 - No shadows, no rounded corners, no gradient washes, no dark hero banners, no pill badges. Status is plain colored text. Number steps only when the content is really a sequence.
-- Keep the plot as the first and largest drawing on the Stability view.
+- Stability view order (owner's decision): 3D geometry (opens in its 3D view) first, then the ride test, then the root-locus plot last. Do not move the plot back to the top without being asked.
 
 ## Plain language
 - `plain-language.js` turns the stability analysis into sentences shown under the root-locus plot ("What am I looking at?"). Keep wording non-technical and update `tests/plain-language.test.js` with any change.

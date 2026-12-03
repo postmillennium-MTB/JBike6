@@ -921,8 +921,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .insight-text { font-size: .8rem; max-width: 92ch; color: var(--ink-soft); }
 
 /* Hero: the stability plot is the first and largest drawing. */
-.viz-col > .stability-hero { border-top: 0; padding-top: 6px; }
-.stability-hero .viz-title { font-size: 1.5rem; }
+/* The first card in the column sits flush under the KPI banner (no top border). It is the Geometry card now; the root-locus plot is last. */
+.viz-col > .panel-card:first-child { border-top: 0; padding-top: 6px; }
+.viz-col > .panel-card:first-child .viz-title { font-size: 1.5rem; }
 .stability-hero .root-h { min-height: 520px; }
 .engineering-inspector-value {
   display: flex !important; justify-content: space-between; align-items: baseline; gap: 12px;
