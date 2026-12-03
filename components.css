@@ -453,3 +453,44 @@ input[type="range"]:not(.sci-slider)::-moz-range-track {
 .viz-workspace-nav button {
   padding: 6px 14px 5px;
 }
+
+/* ---------- Link back to the main PMR site (strip above the header) ---------- */
+.pmr-strip {
+  padding: 0 max(20px, calc((100vw - 1880px) / 2 + 20px));   /* same left edge as .header-inner, which is capped at 1880px and centered */
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.pmr-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: var(--select);
+  font: 500 0.8rem var(--font-body);
+  text-decoration: none;
+}
+.pmr-link:hover { text-decoration: underline; }
+.pmr-link:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+@media (max-width: 700px), (pointer: coarse) {
+  .pmr-link { min-height: 44px; }   /* the 44px touch rule */
+}
+
+/* ---------- Header controls: one height, one font, one border ---------- */
+/* The speed switch, the profile select and the two buttons sat at 33, 34, 34 and 34px with the buttons in a different typeface.
+   They now share a 34px floor (the phone rule above still raises all of them to 44px), the same stroke, and the numbers typeface. */
+.header-actions .seg-group { min-height: 34px; }
+.header-action-buttons { align-items: stretch; }
+.header-action-buttons .hdr-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  font: 500 0.75rem var(--font-mono);
+  white-space: nowrap;
+}
+
+/* ---------- Engineering inspector: sit beside the content, not at the browser's edge ---------- */
+/* .main-wrap is capped at 1880px and centered, so on a wider window the viewport edge is far from the charts. Anchor the card to
+   the wrap's right edge (the wrap's own 20px gutter) and fall back to the viewport edge when the window is narrower than the cap. */
+@media (min-width: 1280px) {
+  .engineering-inspector:not(.is-empty) {
+    right: max(20px, calc((100vw - 1880px) / 2 + 20px)) !important;
+  }
+}
