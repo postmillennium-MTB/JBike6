@@ -4250,6 +4250,33 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         if (window.JBike6InstrumentControls) {
           window.JBike6InstrumentControls.syncParameterEntries();
         }
+        syncModelModifiedLabel();
+      }
+
+      // True when any parameter differs from the loaded profile's own value (numbers compared to 1e-6, nested objects key by key).
+      // Used only to label the header; nothing about the model changes.
+      const MODIFIED_TOLERANCE = 1e-6;
+      function paramsDiffer(a, b) {
+        if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) > MODIFIED_TOLERANCE;
+        if (a && b && typeof a === 'object' && typeof b === 'object') {
+          return [...new Set([...Object.keys(a), ...Object.keys(b)])].some(k => paramsDiffer(a[k], b[k]));
+        }
+        return a !== b;
+      }
+      // The "Model" cell and the profile select name the loaded profile. Once anything has been changed from it (a wheel size button, a slider)
+      // both say "(modified)", because the model on screen is no longer that profile. Picking a profile or pressing Reset model clears it.
+      function syncModelModifiedLabel() {
+        const sel = document.getElementById('presetSelect');
+        const out = document.getElementById('tbModelName');
+        const base = PRESETS[appState.presetKey];
+        if (!sel || !out || !base) return;
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt) return;
+        if (!opt.dataset.baseText) opt.dataset.baseText = opt.text;
+        const modified = paramsDiffer(appState.params, base);
+        opt.text = modified ? opt.dataset.baseText + ' \u00b7 modified' : opt.dataset.baseText;
+        const plain = opt.dataset.baseText.replace(/\s*\(.*$/, '').replace(/\s+[\u2014-]\s+.*$/, '');
+        out.textContent = modified ? plain + ' (modified)' : plain;
       }
 
       function updateKPIsAndInsight() {
