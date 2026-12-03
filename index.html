@@ -2011,66 +2011,6 @@
       <!-- ================================================================= -->
       <div class="viz-col">
 
-        <!-- VIZ 2: EIGENVALUE ROOT-LOCUS PLOT (2D CLASSIC & 3D COMPLEX SPACE) -->
-        <section class="panel-card stability-hero">
-          <div class="viz-header">
-            <div>
-              <h2 class="viz-title" id="rootVizTitle">Eigenvalue Root-Locus Stability Plot (&lambda; vs. Forward Speed)</h2>
-              <p class="viz-sub" id="rootVizSub">Hover to inspect complex modes &bull; Click any speed on the chart to test perturbation response</p>
-            </div>
-            <div class="viz-toolbar">
-              <button type="button" id="btnPinBaseline" class="btn-action indigo">
-                <span id="pinBtnLabel">Pin Baseline</span>
-              </button>
-              <button type="button" id="btnClearBaseline" class="btn-action hidden">Clear Pin</button>
-              <span id="legendPinnedItem" class="root-pinned-status hidden">PINNED · <strong id="legendPinnedName">Baseline</strong></span>
-              <button type="button" id="btnResetRootCam" class="btn-action hidden">Reset 3D View</button><div class="viz-camera-presets root-camera-presets" role="group" aria-label="Root locus camera presets" style="display:none"><button type="button" data-root-camera="front" class="btn-action">Front</button><button type="button" data-root-camera="side" class="btn-action">Side</button><button type="button" data-root-camera="top" class="btn-action">Top</button></div>
-              <div class="seg-group light" role="group" aria-label="Root Locus View Mode">
-                <button type="button" id="btnRootMode2D" class="seg-btn active">2D Classic Plot</button>
-                <button type="button" id="btnRootMode3D" class="seg-btn">3D Complex Space</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="rootPlotDescription" class="sr-only">
-            Root-locus plot. Green points represent imaginary eigenvalue components and oscillation frequency.
-            Red points represent real eigenvalue components and growth or decay. The shaded interval is
-            self-stable where the maximum real eigenvalue is negative. Vertical markers identify weave,
-            capsize, and the currently selected operating speed. Double-root markers are highlighted in red.
-          </div>
-
-          <div class="canvas-stage root-h">
-            <canvas id="rootCanvas" aria-describedby="rootPlotDescription"></canvas>
-            <div id="rootHoverCard" class="hover-card hidden">
-              <div class="hover-card-head">
-                <span id="hoverSpeedLabel" style="color:#34d399;">v = 0.00 m/s</span>
-                <span id="hoverStatusBadge" class="pill-badge pill-emerald">Self-Stable</span>
-              </div>
-              <div id="hoverModesList" class="tabular-nums" style="font-size:0.75rem;line-height:1.45;"></div>
-            </div>
-            <div id="root3dHint" class="camera-hint hidden">3D Complex Space (v, Re(&lambda;), Im(&lambda;)) &bull; Drag to rotate &bull; Scroll to zoom</div>
-          </div>
-          <div class="speed-ruler" id="speedRuler">
-            <p class="speed-ruler-hint">Speed ruler: where this bike wobbles, balances itself and falls over. Click or tap it to try a speed; the Test speed slider does the same from the keyboard.</p>
-            <canvas id="speedRulerCanvas" class="speed-ruler-canvas" role="img" aria-label="Speed ruler showing the speeds where the bike wobbles, balances itself and falls over slowly, with your test speed marked" aria-describedby="speedRulerDesc"></canvas>
-            <div id="speedRulerDesc" class="sr-only"></div>
-          </div>
-                  <details class="plain-reading" id="plainReadingPanel" open>
-            <summary>What am I looking at?</summary>
-            <div id="plainReading" aria-live="polite"></div>
-            <div class="reaction" id="reactionBudget">
-              <div class="reaction-head">
-                <span class="reaction-value" id="reactionValue">—</span>
-                <span class="reaction-label">time to react at the test speed</span>
-              </div>
-              <p id="reactionText"></p>
-              <canvas id="reactionCanvas" class="reaction-canvas" role="img" aria-label="Time for a small lean to double, by forward speed. Gaps mark speeds where the bike steadies itself."></canvas>
-              <p class="reaction-note">The lower the line, the faster the bike falls. Gaps are speeds where the bike steadies itself. This describes the bike with nobody steering, not a rider.</p>
-            </div>
-            <ul class="plain-guide" id="plainGuide"></ul>
-          </details>
-        </section>
-
         <!-- VIZ 1: BICYCLE GEOMETRY & 3D INTERACTIVE PERSPECTIVE VIEW -->
         <section class="panel-card">
           <div class="viz-header">
@@ -2183,6 +2123,66 @@
               <div id="timeSeriesDesc" class="sr-only"></div>
             </div>
           </div>
+        </section>
+
+        <!-- VIZ 2: EIGENVALUE ROOT-LOCUS PLOT (2D CLASSIC & 3D COMPLEX SPACE) -->
+        <section class="panel-card stability-hero">
+          <div class="viz-header">
+            <div>
+              <h2 class="viz-title" id="rootVizTitle">Eigenvalue Root-Locus Stability Plot (&lambda; vs. Forward Speed)</h2>
+              <p class="viz-sub" id="rootVizSub">Hover to inspect complex modes &bull; Click any speed on the chart to test perturbation response</p>
+            </div>
+            <div class="viz-toolbar">
+              <button type="button" id="btnPinBaseline" class="btn-action indigo">
+                <span id="pinBtnLabel">Pin Baseline</span>
+              </button>
+              <button type="button" id="btnClearBaseline" class="btn-action hidden">Clear Pin</button>
+              <span id="legendPinnedItem" class="root-pinned-status hidden">PINNED · <strong id="legendPinnedName">Baseline</strong></span>
+              <button type="button" id="btnResetRootCam" class="btn-action hidden">Reset 3D View</button><div class="viz-camera-presets root-camera-presets" role="group" aria-label="Root locus camera presets" style="display:none"><button type="button" data-root-camera="front" class="btn-action">Front</button><button type="button" data-root-camera="side" class="btn-action">Side</button><button type="button" data-root-camera="top" class="btn-action">Top</button></div>
+              <div class="seg-group light" role="group" aria-label="Root Locus View Mode">
+                <button type="button" id="btnRootMode2D" class="seg-btn active">2D Classic Plot</button>
+                <button type="button" id="btnRootMode3D" class="seg-btn">3D Complex Space</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rootPlotDescription" class="sr-only">
+            Root-locus plot. Green points represent imaginary eigenvalue components and oscillation frequency.
+            Red points represent real eigenvalue components and growth or decay. The shaded interval is
+            self-stable where the maximum real eigenvalue is negative. Vertical markers identify weave,
+            capsize, and the currently selected operating speed. Double-root markers are highlighted in red.
+          </div>
+
+          <div class="canvas-stage root-h">
+            <canvas id="rootCanvas" aria-describedby="rootPlotDescription"></canvas>
+            <div id="rootHoverCard" class="hover-card hidden">
+              <div class="hover-card-head">
+                <span id="hoverSpeedLabel" style="color:#34d399;">v = 0.00 m/s</span>
+                <span id="hoverStatusBadge" class="pill-badge pill-emerald">Self-Stable</span>
+              </div>
+              <div id="hoverModesList" class="tabular-nums" style="font-size:0.75rem;line-height:1.45;"></div>
+            </div>
+            <div id="root3dHint" class="camera-hint hidden">3D Complex Space (v, Re(&lambda;), Im(&lambda;)) &bull; Drag to rotate &bull; Scroll to zoom</div>
+          </div>
+          <div class="speed-ruler" id="speedRuler">
+            <p class="speed-ruler-hint">Speed ruler: where this bike wobbles, balances itself and falls over. Click or tap it to try a speed; the Test speed slider does the same from the keyboard.</p>
+            <canvas id="speedRulerCanvas" class="speed-ruler-canvas" role="img" aria-label="Speed ruler showing the speeds where the bike wobbles, balances itself and falls over slowly, with your test speed marked" aria-describedby="speedRulerDesc"></canvas>
+            <div id="speedRulerDesc" class="sr-only"></div>
+          </div>
+                  <details class="plain-reading" id="plainReadingPanel" open>
+            <summary>What am I looking at?</summary>
+            <div id="plainReading" aria-live="polite"></div>
+            <div class="reaction" id="reactionBudget">
+              <div class="reaction-head">
+                <span class="reaction-value" id="reactionValue">—</span>
+                <span class="reaction-label">time to react at the test speed</span>
+              </div>
+              <p id="reactionText"></p>
+              <canvas id="reactionCanvas" class="reaction-canvas" role="img" aria-label="Time for a small lean to double, by forward speed. Gaps mark speeds where the bike steadies itself."></canvas>
+              <p class="reaction-note">The lower the line, the faster the bike falls. Gaps are speeds where the bike steadies itself. This describes the bike with nobody steering, not a rider.</p>
+            </div>
+            <ul class="plain-guide" id="plainGuide"></ul>
+          </details>
         </section>
 
       </div>
@@ -6812,6 +6812,9 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         initRootLocusInteractions();
         initSpeedRuler();
         recomputeAll(true);
+        // The Geometry card opens in its 3D view. Clicking the real button runs the same path a visitor's click does (labels, camera
+        // controls, ride simulation), which setGeometryViewMode() needs the model computed first to do.
+        document.getElementById('btnGeomMode3D').click();
         // Re-render when mobile browser chrome/orientation changes the canvas box.
         if ('ResizeObserver' in window) {
           const geometryStage = document.querySelector('.canvas-stage.geom-h');
