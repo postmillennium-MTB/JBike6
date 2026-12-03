@@ -1632,7 +1632,7 @@
         </div>
         <div class="tb-cell">
           <span class="tb-label">Model</span>
-          <span class="tb-value" id="tbModelName">Modern Enduro Mullet</span>
+          <span class="tb-value" id="tbModelName">Modern Trail MTB</span>
         </div>
         <div class="tb-cell">
           <span class="tb-label">Formulation</span>
@@ -1653,8 +1653,8 @@
         <div class="header-control-block header-profile-block">
           <label class="header-control-label" for="presetSelect">Model profile</label>
           <select id="presetSelect" class="preset-select" aria-label="Bicycle model profile">
-            <option value="mtb29">Modern Trail MTB — Full 29" (29 / 29)</option>
-            <option value="mulletMX" selected>Modern Enduro Mullet — MX (29 F / 27.5 R)</option>
+            <option value="mtb29" selected>Modern Trail MTB — Full 29" (29 / 29)</option>
+            <option value="mulletMX">Modern Enduro Mullet — MX (29 F / 27.5 R)</option>
             <option value="mtb275">Modern Enduro — Full 27.5" (27.5 / 27.5)</option>
             <option value="schwinn">JBike6 Schwinn Crown (Original Default)</option>
             <option value="benchmark">Meijaard Benchmark Paper Bike</option>
@@ -3007,10 +3007,12 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
       // ===================================================================
       // 3. GLOBAL APPLICATION STATE
       // ===================================================================
+      // The profile the page opens on (a PRESETS key). The <option selected> and the header's first text in the markup must match it.
+      const DEFAULT_PRESET_KEY = 'mtb29';
       const appState = {
         unit: 'mph',
-        presetKey: 'mulletMX',
-        params: JSON.parse(JSON.stringify(PRESETS.mulletMX)),
+        presetKey: DEFAULT_PRESET_KEY,
+        params: JSON.parse(JSON.stringify(PRESETS[DEFAULT_PRESET_KEY])),
         activeTab: 'overview',
         riderStance: 'seated',
         showDumbbells: true,
@@ -6713,7 +6715,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
             if (typeof parsed.wheelbase !== 'number' || typeof parsed.headAngleDeg !== 'number') {
               throw new Error('Missing required wheelbase or headAngleDeg numeric fields.');
             }
-            appState.params = Object.assign({}, JSON.parse(JSON.stringify(PRESETS.mulletMX)), parsed);
+            appState.params = Object.assign({}, JSON.parse(JSON.stringify(PRESETS[DEFAULT_PRESET_KEY])), parsed);
             window.JBike6AppRegressions.normalizeWheelPitchReference(appState.params, parsed);
             recomputeAll(true);
             jsonStatusMsg.style.color = TEXT_SAFE['#168a4a'];
@@ -6842,6 +6844,8 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
         // The Geometry card opens in its 3D view. Clicking the real button runs the same path a visitor's click does (labels, camera
         // controls, ride simulation), which setGeometryViewMode() needs the model computed first to do.
         document.getElementById('btnGeomMode3D').click();
+        // Likewise the root-locus plot opens in its 3D complex-space view.
+        document.getElementById('btnRootMode3D').click();
         // Re-render when mobile browser chrome/orientation changes the canvas box.
         if ('ResizeObserver' in window) {
           const geometryStage = document.querySelector('.canvas-stage.geom-h');
