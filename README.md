@@ -12,14 +12,15 @@ node --test tests/*.test.js
 ```
 
 ## What is in the bench
-- **Stability**: root locus of the eigenvalues against forward speed. Weave speed, capsize speed and the self-stable window are read out above the plot and dimensioned on it.
-- **Geometry**: 2D blueprint and 3D views with principal-inertia glyphs and draggable centers of mass.
+- **Stability**: the 3D bicycle geometry first, then the ride test, then the root locus of the eigenvalues against forward speed (shown in 3D complex space, with a 2D plot one click away). Weave speed, capsize speed and the self-stable window are read out in the cards at the top and dimensioned on the plot.
+- **Geometry**: 2D blueprint and 3D views with principal-inertia glyphs and draggable centers of mass. The page opens in the 3D view.
 - **Time to react**: how long a small lean or wobble takes to double at the test speed, plus a sweep across speeds, with nobody steering. It is a property of the bike, not a rider model.
 - **Ride test**: roll-perturbation time response at a chosen speed. If the lean passes 45° the bike crashes: playback slows down, holds on the crash, then rewinds to the start. The model is linear, so the 45° limit is a display choice, not a physical result.
 - **Wheel lab**: wheel sizes, mullet setups, frame pitch and gyroscopic contribution.
 - **Control lab**: state-space matrices, eigenmodes, transfer functions and pole-zero maps.
 - **Stability landscape** and **Design optimization**: scan two parameters across a speed range.
-- **Model profiles**: ten presets, from modern MTB geometries to the original Schwinn Crown and the Meijaard benchmark bike. Configurations export and import as JSON.
+- **Model profiles**: ten presets, from modern MTB geometries to the original Schwinn Crown and the Meijaard benchmark bike. The page opens on Modern Trail MTB — Full 29". Change anything (a wheel-size button, a slider) and the header and profile selector add "modified", because the bike on screen is no longer that profile; choosing a profile or pressing Reset model clears it. Configurations export and import as JSON.
+- **Back to the main site**: a link to postmillenniumrenaissance.com sits above the header.
 
 ## Model validation
 The model is tested against the original MATLAB: all 18 reference bikes agree on the equations of motion to about 1e-15, the benchmark bicycle reproduces the paper's 14-digit results, and the ride-test simulator matches the exact solution of the linear equations. See `MODEL_AUDIT.md` for the summary and `docs/audit/` for the full record, including what was not checked.
