@@ -30,6 +30,13 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
 - No shadows, no rounded corners, no gradient washes, no dark hero banners, no pill badges. Status is plain colored text. Number steps only when the content is really a sequence.
 - Stability view order (owner's decision): 3D geometry (opens in its 3D view) first, then the ride test, then the root-locus plot last. Do not move the plot back to the top without being asked.
 
+## Defaults and header
+- The page opens on the profile named by `DEFAULT_PRESET_KEY` in `index.html` (Modern Trail MTB — Full 29"). The `<option selected>` and the header's first "Model" text in the markup must be changed with it. Otherwise the header names one bike for a frame before the script corrects it.
+- The Geometry card and the root-locus plot open in their 3D views. After the first `recomputeAll(true)` the load handler clicks `btnGeomMode3D` and `btnRootMode3D`, so the real click path (labels, camera controls, ride simulation) runs. Do not set `geomViewMode` / `rootViewMode` to `'3d'` in `appState` instead: the first draw would run before the model exists.
+- The header's "Model" cell and the profile select add "modified" through `syncModelModifiedLabel()` (called at the end of the parameter sync) whenever `appState.params` differs from `PRESETS[appState.presetKey]` by more than `MODIFIED_TOLERANCE`. The wheel-size buttons change only wheel diameters (and, with the pitch option, head angle) and never switch profile on purpose: a profile is a whole bike, and "Full 29\"" the button is not the "Modern Trail MTB" profile. The rider-stance toggle is not a parameter and does not count.
+- The strip above the header is the way back to the PMR site. It is a plain link with `target="_top"` (the page is iframed), outside the sticky header so the measured header height is unchanged. The Lucide cycling icon appears on it and before the "JBike6" title, `aria-hidden`.
+- The Selected-eigenmode inspector card is `position: fixed`; on windows wider than the 1880px content cap it is anchored to the content's right edge, not the browser's.
+
 ## Plain language
 - `plain-language.js` turns the stability analysis into sentences shown under the root-locus plot ("What am I looking at?"). Keep wording non-technical and update `tests/plain-language.test.js` with any change.
 
