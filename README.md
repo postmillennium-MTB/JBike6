@@ -3,13 +3,15 @@
 A test bench for bicycle motion. It computes the open-loop stability of a bicycle from the linearized Whipple–Carvallo equations (four rigid bodies) and lets you change geometry, mass and speed while the eigenvalues, ride response and control properties update.
 
 ## Run it
-Open `index.html` in a modern browser. There is no build step, no server and no dependencies to install. Fonts load from Google Fonts; offline, the app falls back to system fonts.
+Open `index.html` in a modern browser. There is no build step, no server and no dependencies to install. The fonts (Archivo and IBM Plex Mono) are bundled in `fonts/`, so the page loads nothing from outside the repo and works offline.
 
 Run the tests with Node 20 or later:
 
 ```sh
 node --test tests/*.test.js
 ```
+
+The same tests run automatically on every push and pull request (`.github/workflows/test.yml`).
 
 ## What is in the bench
 - **Stability**: the 3D bicycle geometry first, then the ride test, then the root locus of the eigenvalues against forward speed (shown in 3D complex space, with a 2D plot one click away). Weave speed, capsize speed and the self-stable window are read out in the cards at the top and dimensioned on the plot.
@@ -32,6 +34,8 @@ Text is never smaller than 12 px, text meets 4.5:1 contrast, controls are at lea
 The model is the linearized Whipple–Carvallo bicycle: rigid bodies, knife-edge wheels rolling without slip, no rider control, small lean and steer angles. A bike shown as unstable here is unstable hands-free. A rider can still balance it by steering. Tire compliance, suspension and rider biomechanics are not modeled.
 
 ## Files
+The app is split into one page and several plain script files on purpose: the Node tests load each module directly, and the reference tests cut the model code out of `index.html` by text markers. Folding everything into one file would break that.
+
 | File | Purpose |
 | --- | --- |
 | `index.html` | The app: markup, model assembly and canvas drawing |
@@ -43,6 +47,9 @@ The model is the linearized Whipple–Carvallo bicycle: rigid bodies, knife-edge
 | `plain-language.js`, `reaction-time.js`, `crash-playback.js`, `canvas-descriptions.js` | Plain-English reading, doubling-time math, crash playback and chart descriptions, unit tested in Node |
 | `control-theory.js`, `app-regressions.js` | Math helpers that are unit tested in Node |
 | `tests/` | Node tests |
+| `fonts/` | Archivo and IBM Plex Mono, bundled with their SIL Open Font License texts |
+| `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png` | Tab and home-screen icons, the same files as the PMR site; the touch icon is also the share preview image |
+| `.github/workflows/test.yml` | Runs the Node tests on every push and pull request |
 | `CONTROL_THEORY_AUDIT.md`, `MODEL_AUDIT.md` | How the control math and the bicycle model were checked against the MATLAB source |
 | `original Matlab files/` | The original JBike6 MATLAB release, the mathematical source of truth. **Do not change anything in this folder.** The tests and the audit compare the app against these files as they are. |
 | `FinalBicyclePaper_v45_with_Appendix.pdf` | Reference paper |
@@ -52,9 +59,9 @@ The model is the linearized Whipple–Carvallo bicycle: rigid bodies, knife-edge
 Blue marks selection and interaction. Red marks instability and nothing else. Green marks stability. Ochre marks the rider and rear assembly in the geometry views. Labels are sentence case; mono is for numbers only. See `CLAUDE.md` for the rules contributors follow.
 
 ## Original MATLAB files: leave unchanged
-Everything in `original Matlab files/` is the authors' original release and must stay exactly as it is. The audit in `MODEL_AUDIT.md` and the reference tests treat these files as the source of truth, and the license requires the original to be preserved. Fixes and changes belong in the app, never in that folder.
+Everything in `original Matlab files/` is the authors' original release and must stay exactly as it is. The audit in `MODEL_AUDIT.md` and the reference tests treat these files as the source of truth, and the license requires the authors' copyright notices to be kept. Fixes and changes belong in the app, never in that folder.
 
-Some presets in the app have MATLAB-style names (for example "Original Default", the Burley Canto bikes, the Chopper) but are not the bikes defined in the MATLAB `JBini_files`. Only the benchmark preset matches its MATLAB file. The preset names have been left as they are, and `MODEL_AUDIT.md` records the differences.
+Some presets in the app have MATLAB-style names (for example "Original Default", the Burley Canto bikes, the Chopper) but are not the bikes defined in the MATLAB `JBini_files`. Three presets match their MATLAB files: the benchmark bike, "Minimal Trail-Free" (`A_stable_minimal_bike.ini`) and "Trail-Only" (`Trail_only.ini`). The two teaching bikes are self-stable above 1.87 and 3.12 m/s, as in MATLAB, and `tests/teaching-presets.test.js` keeps them there. The other names have been left as they are, and `MODEL_AUDIT.md` records the differences.
 
 ## Credits and license
 Based on JBike6 by Schwab, Papadopoulos, Ruina and Dressel (Delft University of Technology and Cornell University), copyright 2003-2015. The original license requires attribution to the authors and places conditions on copying and transfer; the full text is in [`LICENSE-JBike6.md`](LICENSE-JBike6.md). The original MATLAB release history is in `original Matlab files/readme.md`.
