@@ -75,6 +75,8 @@ Compared `computeClosedLoopPoles` with the eigenvalues of the feedback system (4
 ### 13. Presets against the MATLAB files
 Seven presets are named after MATLAB bikes. Only the benchmark preset matches its MATLAB file. The "Original Default" Schwinn, Burley long and short, Chopper, Minimal and Trail-only presets are different bikes with MATLAB-style names (for example Schwinn frame mass 11.4 kg versus 2.5 kg). Their weave and capsize speeds differ from the real files. **Not changed.** The owner decided to leave the preset names as they are and to keep `original Matlab files/` untouched; the README now says so.
 
+**Update, Dec 2026.** A review found that the Minimal and Trail-only presets were never self-stable at any speed from 0 to 12 m/s, which defeats their purpose as teaching bikes; their MATLAB files are stable above 1.87 and 3.12 m/s. The owner asked for them to be fixed. Both now carry the values of `A_stable_minimal_bike.ini` and `Trail_only.ini`, mapped with the same formula as `paramsFromMatlab` in `tests/matlab-model.test.js` (fork offset = (Df/2·cos(head) − trail·sin(head))·1000 mm). Names are unchanged. The app now gives weave speeds of 1.8713 and 3.1196 m/s, no capsize up to the search limit, and a negative largest real eigenvalue just above the weave speed. `tests/teaching-presets.test.js` checks all three against the MATLAB reference. The other four MATLAB-named presets are still different bikes.
+
 ### 14. Direct check against the paper
 The paper's equations (6.1) to (6.4) and Table 2 were turned into a test (`tests/paper-benchmark.test.js`). It found one more thing: the shipped benchmark preset was off from the paper by about 1e-6, because its fork offset (32.071 mm, exact 32.071427 mm), fork-mass coordinates and principal-axis angles were rounded. I replaced them with the exact values computed from the paper's Table 1. The preset now reproduces the matrices to 1e-10 and the eigenvalues and transition speeds to 1e-8, including the double-root speed (0.684283) and the weave frequency at the weave speed (3.4350 rad/s). With the old S_A line, all three tests fail.
 
@@ -128,7 +130,7 @@ Pull request #6 contained `matlab-reference.js`, a JavaScript port of `JBaddb.m`
 
 ## Reproducing everything
 ```sh
-node --test tests/*.test.js          # 293 tests
+node --test tests/*.test.js          # all tests (also run by GitHub Actions)
 # Regenerate the reference fixtures (needs Python 3 and numpy):
 python3 tests/fixtures/make_matlab_reference.py tests/fixtures/matlab-reference.json
 python3 tests/fixtures/make_simulation_reference.py tests/fixtures/simulation-reference.json
