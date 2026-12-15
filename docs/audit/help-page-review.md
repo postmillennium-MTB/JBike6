@@ -11,7 +11,7 @@
 The original Schwinn Crown parameters come from `original Matlab files/JBini_files/JBini_Schwinn_Crown.m`, through the same fixture the MATLAB audit uses. The app's own preset called "Schwinn Crown (Original Default)" is a different bike (see `MODEL_AUDIT.md`, "Differences that are not bugs"), so it is not used here.
 
 ## Result in one line
-Every testable physical statement in the help held, with two statements that are looser than the help makes them sound. The help's worked example is reproduced to its printed four decimals. The app does not enforce the help's parameter limits on JSON import. The license text raises two questions that the attribution lines do not answer (below).
+Every testable physical statement in the help held, with two statements that are looser than the help makes them sound. The help's worked example is reproduced to its printed four decimals. The app did not enforce the help's parameter limits on JSON import; that is now fixed. The license text raises two questions that the attribution lines do not answer (below).
 
 ## Statements that held
 | Help section | Statement | How it was checked | Result |
@@ -41,7 +41,7 @@ Every testable physical statement in the help held, with two statements that are
 3. **The worked-example numbers depend on g.** The help prints 5.2770 and 7.9807 without saying which g was used. They match g = 9.80665 m/s². With g = 9.81, which `matlab-model.test.js` uses, the same bike gives 5.2779 and 7.9821.
 
 ## Differences between the help and the app (not errors in either)
-- **Parameter limits are not enforced on JSON import.** The help lists limits (wheelbase not zero, wheel diameters and g above zero, mass not negative, inertia triangle inequalities) and says JBike6 reports an error when they are broken. The app's sliders keep ordinary use inside sensible ranges, but the Configuration JSON box accepts any numbers. It checks only that `wheelbase` and `headAngleDeg` are numbers. In a browser run, these five edits were each accepted with "Configuration applied successfully." and no error, and no `NaN` or `Infinity` appeared on screen:
+- **Parameter limits are not enforced on JSON import.** The help lists limits (wheelbase not zero, wheel diameters and g above zero, mass not negative, inertia triangle inequalities) and says JBike6 reports an error when they are broken. Before the fix, the app's sliders kept ordinary use inside sensible ranges, but the Configuration JSON box accepted any numbers. It checks only that `wheelbase` and `headAngleDeg` are numbers. In a browser run, these five edits were each accepted with "Configuration applied successfully." and no error, and no `NaN` or `Infinity` appeared on screen:
 
   | Edit | What the page showed |
   | --- | --- |
@@ -51,7 +51,7 @@ Every testable physical statement in the help held, with two statements that are
   | g = 0 | weave speed "2.3 mph" |
   | frame I11 = I22 = 1, Izz = 5 (violates I11 + I22 ≥ Izz) | weave speed "15.5 mph" |
 
-  For wheelbase = 0 the stiffness matrix contains `Infinity`. These results are meaningless, and the page reports them as results. This is the one item here that a user could trip over. It is not fixed; see the first suggestion below.
+  For wheelbase = 0 the stiffness matrix contains `Infinity`. These results are meaningless, and the page reports them as results. This was the one item here that a user could trip over. It is now fixed: `parameter-limits.js` checks the limits before the configuration is applied, and the JSON box shows "Not applied." with the reason. The same five edits are rejected in a browser run, and the page keeps the previous bike. `tests/parameter-limits.test.js` covers it, including that every preset passes.
 - **Tipping moment.** The help warns when the combined center of mass is ahead of the front contact point (a real bike would tip forward). The app has no such warning.
 - **"Maximum stability" and "total stability".** The help's two comparison numbers are not in the app. The app shows the self-stable window, the weave and capsize speeds and the doubling time instead. The help's "total stability" is a sum of eigenvalues scaled by 10 times the speed step, which depends on the step size, so it is not a good number to copy.
 - **Controllability rule of thumb.** The help suggests a bike is rideable if its right-half-plane eigenvalues stay inside a circle of radius 4.0. It gives no source. The app deliberately has no pass/fail threshold (`CLAUDE.md`, "Reaction time").
@@ -72,10 +72,9 @@ The section says use is "licensed to you by the authors and limited by the licen
 Section 6 (no warranty) and section 7 (limited liability) are also worth a visible line in the app. The footer links the license but does not say that the software is provided as is.
 
 ## Suggestions
-In order of value. None is done yet.
-1. Check the help's parameter limits when a configuration is imported, and show a plain message ("Wheelbase must not be zero") instead of "applied successfully". Small change, testable.
-2. Add the email lines above: the trademark question, and addressing Schwab and Papadopoulos.
-3. Add a tipping warning when the combined center of mass is ahead of the front contact point. The model already computes the combined center of mass.
+In order of value. The JSON-import check from the first draft of this list is done (see above); these two are not.
+1. Add the email lines above: the trademark question, and addressing Schwab and Papadopoulos.
+2. Add a tipping warning when the combined center of mass is ahead of the front contact point. The model already computes the combined center of mass.
 
 ## Not covered
 The GUI mechanics and file formats in the help; the "Running without the GUI" and "Control System Toolbox" appendices (the latter is covered by `control-lab-transfer.test.js`); the glossary and index; whether the app's own wording was adapted from the help's wording (the Control tab's reference card says "Adapted from" the authors' control-theory page and links to it).

@@ -39,11 +39,10 @@ The audit was done by an AI model with the repository owner, not by a human revi
 
 ## Open items for the owner
 - **Presets named after MATLAB bikes are not those bikes.** The benchmark, "Minimal Trail-Free" and "Trail-Only" match their MATLAB files. The "Original Default" Schwinn, the Burleys and the Chopper are different bikes with MATLAB-style names. Decision by the owner: leave the preset names as they are, and never change the files in `original Matlab files/` (noted in the README). In Dec 2026 the owner asked for the two teaching presets to carry the MATLAB values, because before that neither was self-stable at any speed from 0 to 12 m/s; they now weave-stabilize at 1.87 and 3.12 m/s, matching `A_stable_minimal_bike.ini` (1.8712554538) and `Trail_only.ini` (3.1195868090), checked by `tests/teaching-presets.test.js`.
-- **Parameter limits on JSON import.** The original help lists limits (wheelbase not zero, positive wheel diameters and g, non-negative masses, inertia triangle inequalities). The Configuration JSON box does not enforce them, and shows results for impossible bikes. See [`docs/audit/help-page-review.md`](docs/audit/help-page-review.md).
 - **Earlier published numbers.** Anything published from the app before PR #36 used the buggy model.
 
 ## Original help file
-The statements in the original JBike6 help file that can be tested against the model were tested (`tests/help-page-claims.test.js`). All held, and the help's worked Schwinn Crown example is reproduced to its printed four decimals. Details, and what the license text raises, are in [`docs/audit/help-page-review.md`](docs/audit/help-page-review.md).
+The statements in the original JBike6 help file that can be tested against the model were tested (`tests/help-page-claims.test.js`). All held, and the help's worked Schwinn Crown example is reproduced to its printed four decimals. The one gap it found (the Configuration JSON box accepted impossible bikes) is fixed by `parameter-limits.js`. Details, and what the license text raises, are in [`docs/audit/help-page-review.md`](docs/audit/help-page-review.md).
 
 ## Not checked
 - The stylized frame, fork and handlebar tubes in the drawings. They are a cartoon with no model quantities behind them.
