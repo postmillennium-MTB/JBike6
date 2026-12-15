@@ -44,6 +44,9 @@ Browser app that computes bicycle stability from the linearized Whipple–Carval
 ## Introduction
 - The page opens with a one-sentence description and a "Say more" / "Say less" toggle (`.intro` in `index.html`) that reveals two plain-language paragraphs. The wording is the owner's: do not change it without being asked. The toggle script must stay below the elements it uses. `tests/intro.test.js` runs it against stand-in elements.
 
+## JSON import
+- `parameter-limits.js` checks a pasted configuration against the original help file's limits before `appState.params` is replaced, and the JSON box shows "Not applied." with plain reasons. Every preset must pass (`tests/parameter-limits.test.js`). Wheel inertias are only required to be zero or more, because the help allows geared flywheels.
+
 ## Reaction time
 - `reaction-time.js` turns the largest real eigenvalue into a doubling time (ln 2 / Re λ) shown under the stability plot and in the inspector. It describes the bike with nobody steering. Do not present it as a rider model or add a pass/fail threshold without a source.
 

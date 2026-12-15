@@ -18,6 +18,7 @@
 | `tests/design-reference.test.js` | 19 | Double roots and the design-sweep path used by the landscape and optimizer |
 | `tests/teaching-presets.test.js` | 2 | The Minimal Trail-Free and Trail-Only presets against the MATLAB weave speeds of their files, and self-stable just above it |
 | `tests/help-page-claims.test.js` | 15 | Statements in the original help file against the model: the Schwinn Crown example, the speed ranges, eigenvalue structure, mass, length, wheel and head-angle invariances, negative speed, gravity, non-minimum phase |
+| `tests/parameter-limits.test.js` | 5 | The help file's parameter limits on JSON import: every preset passes, each limit is caught, the check runs before the parameters are replaced |
 | `tests/app-features.test.js` | 20 | Gyroscopic multiplier against MATLAB, and wheel auto-scaling laws |
 | `tests/accessibility.test.js`, `tests/canvas-descriptions.test.js` | 35 | Text size and contrast floors, touch-target rules, second cues on the charts, chart descriptions (see `docs/accessibility.md`) |
 | `tests/geometry-drawing.test.js` | 52 | What the 2D and 3D views draw against the model, total centre of mass against MATLAB, inertia glyph orientation, 3D lean and steer |

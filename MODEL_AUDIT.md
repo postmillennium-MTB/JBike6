@@ -43,7 +43,7 @@ The audit was done by an AI model with the repository owner, not by a human revi
 - **Earlier published numbers.** Anything published from the app before PR #36 used the buggy model.
 
 ## Original help file
-The statements in the original JBike6 help file that can be tested against the model were tested (`tests/help-page-claims.test.js`). All held, and the help's worked Schwinn Crown example is reproduced to its printed four decimals. Details, and what the license text raises, are in [`docs/audit/help-page-review.md`](docs/audit/help-page-review.md).
+The statements in the original JBike6 help file that can be tested against the model were tested (`tests/help-page-claims.test.js`). All held, and the help's worked Schwinn Crown example is reproduced to its printed four decimals. The one gap it found (the Configuration JSON box accepted impossible bikes) is fixed by `parameter-limits.js`. Details, and what the license text raises, are in [`docs/audit/help-page-review.md`](docs/audit/help-page-review.md).
 
 ## Not checked
 - The stylized frame, fork and handlebar tubes in the drawings. They are a cartoon with no model quantities behind them.
