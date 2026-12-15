@@ -13,6 +13,9 @@ node --test tests/*.test.js
 
 The same tests run automatically on every push and pull request (`.github/workflows/test.yml`).
 
+## Demo video
+[Capstone Demo Video](https://www.youtube.com/watch?v=OPjBcRodl-g) on YouTube: a demonstration of JBike6.
+
 ## What is in the bench
 - **Stability**: the 3D bicycle geometry first, then the ride test, then the root locus of the eigenvalues against forward speed (shown in 3D complex space, with a 2D plot one click away). Weave speed, capsize speed and the self-stable window are read out in the cards at the top and dimensioned on the plot.
 - **Geometry**: 2D blueprint and 3D views with principal-inertia glyphs and draggable centers of mass. The page opens in the 3D view.
