@@ -3,6 +3,7 @@
 | File | What it is |
 | --- | --- |
 | [`audit-log.md`](audit-log.md) | The full record: method, each check, each bug, my own mistakes, and the limits |
+| [`help-page-review.md`](help-page-review.md) | Review of the original JBike6 help file: which statements hold, which are looser than they read, and what the license text raises |
 | [`../../MODEL_AUDIT.md`](../../MODEL_AUDIT.md) | The short summary and results table |
 | [`../../CONTROL_THEORY_AUDIT.md`](../../CONTROL_THEORY_AUDIT.md) | The earlier audit of `control-theory.js` |
 
@@ -16,6 +17,7 @@
 | `tests/ride-simulator.test.js` | 34 | Ride test and feedback simulation against the exact solution, plus closed-loop poles |
 | `tests/design-reference.test.js` | 19 | Double roots and the design-sweep path used by the landscape and optimizer |
 | `tests/teaching-presets.test.js` | 2 | The Minimal Trail-Free and Trail-Only presets against the MATLAB weave speeds of their files, and self-stable just above it |
+| `tests/help-page-claims.test.js` | 15 | Statements in the original help file against the model: the Schwinn Crown example, the speed ranges, eigenvalue structure, mass, length, wheel and head-angle invariances, negative speed, gravity, non-minimum phase |
 | `tests/app-features.test.js` | 20 | Gyroscopic multiplier against MATLAB, and wheel auto-scaling laws |
 | `tests/accessibility.test.js`, `tests/canvas-descriptions.test.js` | 35 | Text size and contrast floors, touch-target rules, second cues on the charts, chart descriptions (see `docs/accessibility.md`) |
 | `tests/geometry-drawing.test.js` | 52 | What the 2D and 3D views draw against the model, total centre of mass against MATLAB, inertia glyph orientation, 3D lean and steer |
