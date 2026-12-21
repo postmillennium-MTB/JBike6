@@ -2775,6 +2775,11 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
       // ===================================================================
       // 2. BICYCLE PRESET LIBRARY (MODERN MTBs + CLASSIC JBIKE6 BENCHMARKS)
       // ===================================================================
+      // Rider inertias follow the MATLAB convention used by every rider in JBini_files:
+      // I11 is the larger value (about the axis across the body, so leaning is hard),
+      // I22 the smaller (about the body's length). alphaDeg tilts that pair: negative
+      // for a rider leaning forward (MATLAB's default rider is -14.9 deg), positive for a
+      // reclined rider (MATLAB's Burley recumbent is +57 deg). Checked by tests/rider-inertia.test.js.
       const PRESETS = {
         mtb29: {
           name: 'Modern Trail MTB — Full 29" (29 / 29)',
@@ -2798,7 +2803,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.15, Ixx: 0.1225, Izz: 0.245 },
           frontWheel: { m: 2.05, Ixx: 0.1180, Izz: 0.236 },
           frame:      { m: 11.2, x: 0.56, y: 0.62, I11: 0.35, I22: 1.45, Izz: 1.35, alphaDeg: 28.0 },
-          rider:      { m: 80.0, x: 0.42, y: 1.12, I11: 1.90, I22: 8.60, Izz: 7.90, alphaDeg: 14.0 },
+          rider:      { m: 80.0, x: 0.42, y: 1.12, I11: 8.60, I22: 1.90, Izz: 7.90, alphaDeg: -14.0 },
           rack:       { m: 0.0,  x: 0.20, y: 0.75, I11: 0.01, I22: 0.01, Izz: 0.01, alphaDeg: 0.0 },
           fork:       { m: 3.40, u: 0.036, v: 0.68, I11: 0.045, I22: 0.22, Izz: 0.19, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.10,  v: 0.75, I11: 0.01,  I22: 0.01, Izz: 0.01, alphaDeg: 0.0 }
@@ -2825,7 +2830,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.04, Ixx: 0.105, Izz: 0.210 },
           frontWheel: { m: 2.15, Ixx: 0.1225, Izz: 0.245 },
           frame:      { m: 11.5, x: 0.56, y: 0.60, I11: 0.36, I22: 1.48, Izz: 1.38, alphaDeg: 27.0 },
-          rider:      { m: 80.0, x: 0.41, y: 1.10, I11: 1.90, I22: 8.60, Izz: 7.90, alphaDeg: 14.0 },
+          rider:      { m: 80.0, x: 0.41, y: 1.10, I11: 8.60, I22: 1.90, Izz: 7.90, alphaDeg: -14.0 },
           rack:       { m: 0.0,  x: 0.20, y: 0.75, I11: 0.01, I22: 0.01, Izz: 0.01, alphaDeg: 0.0 },
           fork:       { m: 3.40, u: 0.038, v: 0.69, I11: 0.045, I22: 0.22, Izz: 0.19, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.10,  v: 0.75, I11: 0.01,  I22: 0.01, Izz: 0.01, alphaDeg: 0.0 }
@@ -2852,7 +2857,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.04, Ixx: 0.105, Izz: 0.210 },
           frontWheel: { m: 1.98, Ixx: 0.102, Izz: 0.204 },
           frame:      { m: 11.0, x: 0.55, y: 0.59, I11: 0.34, I22: 1.40, Izz: 1.30, alphaDeg: 28.0 },
-          rider:      { m: 80.0, x: 0.41, y: 1.09, I11: 1.90, I22: 8.60, Izz: 7.90, alphaDeg: 14.0 },
+          rider:      { m: 80.0, x: 0.41, y: 1.09, I11: 8.60, I22: 1.90, Izz: 7.90, alphaDeg: -14.0 },
           rack:       { m: 0.0,  x: 0.20, y: 0.75, I11: 0.01, I22: 0.01, Izz: 0.01, alphaDeg: 0.0 },
           fork:       { m: 3.30, u: 0.035, v: 0.66, I11: 0.042, I22: 0.20, Izz: 0.18, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.10,  v: 0.75, I11: 0.01,  I22: 0.01, Izz: 0.01, alphaDeg: 0.0 }
@@ -2879,7 +2884,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.35, Ixx: 0.072, Izz: 0.144 },
           frontWheel: { m: 1.85, Ixx: 0.068, Izz: 0.136 },
           frame:      { m: 11.4, x: 0.46, y: 0.56, I11: 0.28, I22: 1.15, Izz: 1.05, alphaDeg: 32.0 },
-          rider:      { m: 72.0, x: 0.36, y: 1.08, I11: 1.75, I22: 8.10, Izz: 7.40, alphaDeg: 15.0 },
+          rider:      { m: 72.0, x: 0.36, y: 1.08, I11: 8.10, I22: 1.75, Izz: 7.40, alphaDeg: -15.0 },
           rack:       { m: 0.60, x: 0.12, y: 0.74, I11: 0.01, I22: 0.02, Izz: 0.02, alphaDeg: 0.0 },
           fork:       { m: 2.95, u: 0.028, v: 0.64, I11: 0.032, I22: 0.18, Izz: 0.16, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.08,  v: 0.72, I11: 0.01,  I22: 0.01, Izz: 0.01, alphaDeg: 0.0 }
@@ -2934,7 +2939,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.10, Ixx: 0.065, Izz: 0.130 },
           frontWheel: { m: 1.45, Ixx: 0.032, Izz: 0.064 },
           frame:      { m: 14.5, x: 0.68, y: 0.44, I11: 0.45, I22: 2.60, Izz: 2.40, alphaDeg: 12.0 },
-          rider:      { m: 78.0, x: 0.54, y: 0.74, I11: 2.20, I22: 6.40, Izz: 5.50, alphaDeg: 42.0 },
+          rider:      { m: 78.0, x: 0.54, y: 0.74, I11: 6.40, I22: 2.20, Izz: 5.50, alphaDeg: 42.0 },
           rack:       { m: 0.0,  x: 0.20, y: 0.60, I11: 0.01, I22: 0.01, Izz: 0.01, alphaDeg: 0.0 },
           fork:       { m: 3.60, u: 0.022, v: 0.68, I11: 0.04, I22: 0.26, Izz: 0.23, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.0,   v: 0.0,  I11: 0.0,  I22: 0.0,  Izz: 0.0,  alphaDeg: 0.0 }
@@ -2961,7 +2966,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.10, Ixx: 0.065, Izz: 0.130 },
           frontWheel: { m: 1.45, Ixx: 0.032, Izz: 0.064 },
           frame:      { m: 13.8, x: 0.60, y: 0.44, I11: 0.40, I22: 2.15, Izz: 1.98, alphaDeg: 14.0 },
-          rider:      { m: 78.0, x: 0.48, y: 0.75, I11: 2.20, I22: 6.40, Izz: 5.50, alphaDeg: 42.0 },
+          rider:      { m: 78.0, x: 0.48, y: 0.75, I11: 6.40, I22: 2.20, Izz: 5.50, alphaDeg: 42.0 },
           rack:       { m: 0.0,  x: 0.20, y: 0.60, I11: 0.01, I22: 0.01, Izz: 0.01, alphaDeg: 0.0 },
           fork:       { m: 3.40, u: 0.024, v: 0.66, I11: 0.04, I22: 0.24, Izz: 0.21, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.0,   v: 0.0,  I11: 0.0,  I22: 0.0,  Izz: 0.0,  alphaDeg: 0.0 }
@@ -2988,7 +2993,7 @@ B = [0; M(1,2); 0; M(2,2)];   C = [1, 0, 0, 0];   D = 0;
           rearWheel:  { m: 2.60, Ixx: 0.068, Izz: 0.136 },
           frontWheel: { m: 1.90, Ixx: 0.070, Izz: 0.140 },
           frame:      { m: 15.0, x: 0.62, y: 0.52, I11: 0.45, I22: 2.85, Izz: 2.65, alphaDeg: 22.0 },
-          rider:      { m: 78.0, x: 0.44, y: 0.94, I11: 1.85, I22: 7.90, Izz: 7.20, alphaDeg: 22.0 },
+          rider:      { m: 78.0, x: 0.44, y: 0.94, I11: 7.90, I22: 1.85, Izz: 7.20, alphaDeg: 22.0 },
           rack:       { m: 0.0,  x: 0.0,  y: 0.0,  I11: 0.0,  I22: 0.0,  Izz: 0.0,  alphaDeg: 0.0 },
           fork:       { m: 4.50, u: 0.030, v: 0.86, I11: 0.05, I22: 0.42, Izz: 0.39, alphaDeg: 0.0 },
           basket:     { m: 0.0,  u: 0.0,   v: 0.0,  I11: 0.0,  I22: 0.0,  Izz: 0.0,  alphaDeg: 0.0 }

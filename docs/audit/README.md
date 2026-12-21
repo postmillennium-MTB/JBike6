@@ -16,6 +16,7 @@
 | `tests/control-lab-transfer.test.js` | 7 | Displayed G(s) against the state-space matrices |
 | `tests/ride-simulator.test.js` | 34 | Ride test and feedback simulation against the exact solution, plus closed-loop poles |
 | `tests/design-reference.test.js` | 19 | Double roots and the design-sweep path used by the landscape and optimizer |
+| `tests/rider-inertia.test.js` | 9 | Every profile's rider puts the larger inertia first, as all MATLAB riders do, and upright riders lean forward like MATLAB's default rider |
 | `tests/teaching-presets.test.js` | 2 | The Minimal Trail-Free and Trail-Only presets against the MATLAB weave speeds of their files, and self-stable just above it |
 | `tests/help-page-claims.test.js` | 15 | Statements in the original help file against the model: the Schwinn Crown example, the speed ranges, eigenvalue structure, mass, length, wheel and head-angle invariances, negative speed, gravity, non-minimum phase |
 | `tests/parameter-limits.test.js` | 5 | The help file's parameter limits on JSON import: every preset passes, each limit is caught, the check runs before the parameters are replaced |
