@@ -69,3 +69,5 @@ Some presets in the app have MATLAB-style names (for example "Original Default",
 
 ## Credits and license
 Based on JBike6 by Schwab, Papadopoulos, Ruina and Dressel (Delft University of Technology and Cornell University), copyright 2003-2015. The original license requires attribution to the authors and places conditions on copying and transfer; the full text is in [`LICENSE-JBike6.md`](LICENSE-JBike6.md). The original MATLAB release history is in `original Matlab files/readme.md`.
+
+Post Millennium Renaissance's own additions to this repository (the browser interface, the added labs and the audit notes): © 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered. This claims nothing in JBike6 itself. The model, the original MATLAB files, the documentation and the JBike6 name belong to its authors, under the license above.
